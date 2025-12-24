@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahmed Nabawy | Front-End Developer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.3s;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: #020617;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header img {
+    width: 160px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid rgb(0, 183, 255);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #38bdf8;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #e5e7eb;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 60px;
+}
+
+h2 {
+    font-size: 34px;
+}
+
+p {
+    line-height: 1.6;
+    color: #cbd5f5;
+}
+
+/* ================= HOME ================= */
+.container {
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.buttons a,
+.buttons button {
+    margin-right: 10px;
+    padding: 12px 18px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.skills span {
+    display: inline-block;
+    background: #1e293b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* ================= CARD + ANIMATION ================= */
+.card {
+    background: #020617;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= SLIDESHOW ================= */
+.slideshow {
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.slideshow img {
+    width: 100%;
+    border-radius: 15px;
+    transition: opacity 0.5s ease;
+}
+
+.slideshow p {
+    margin-top: 12px;
+    font-size: 18px;
+    color: #cbd5f5;
+    transition: opacity 0.5s ease;
+}
+
+/* ================= PROJECTS ================= */
+button.filter {
+    background: #334155;
+    color: #fff;
+    border-radius: 20px;
+    padding: 8px 14px;
+    border: none;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+}
+
+/* ================= CONTACT ================= */
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.contact-item span {
+    margin-right: 10px;
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 30px;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="C:\Users\Amr Nabil\Downloads\WhatsApp Image 2025-12-22 at 1.09.06 PM.jpeg">
+<h1>Ahmed Nabawy.</h1>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- ================= HOME ================= -->
+<section class="container" id="home">
+<div>
+    <h2 id="typing"></h2>
+    <p>Computer Engineering student at Pharos University, focused on front-end development.</p>
+
+    <div class="buttons">
+        <a href="#projects">View Projects</a>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+    <div class="skills">
+        <h3>Technical Skills</h3>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>React</span>
+    </div>
+</div>
+
+<div class="card">
+<p><strong>Education</strong><br>Computer Engineering<br>Pharos University</p>
+<p><strong>Location</strong><br>Alexandria, Egypt</p>
+</div>
+</section>
+
+<!-- ================= SLIDESHOW ================= -->
+<div class="slideshow">
+<img id="slideImg" src="https://t3.ftcdn.net/jpg/02/35/09/74/360_F_235097419_oW8XQTFySkHTSvGsbRSn61VBRz5mxv1b.jpg" alt="slideshow image">
+<p id="slideText">Crafting elegant web interfaces ✨</p>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+<h2>Projects</h2>
+
+<div style="margin-bottom:20px;">
+<button class="filter" onclick="filterProjects('all')">All</button>
+<button class="filter" onclick="filterProjects('web')">Web</button>
+<button class="filter" onclick="filterProjects('react')">React</button>
+<button class="filter" onclick="filterProjects('js')">JavaScript</button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+    <div class="card project web">
+        <h3>Portfolio Website</h3>
+        <p>Personal portfolio showcasing projects and skills.</p>
+    </div>
+
+    <div class="card project react">
+        <h3>Weather App</h3>
+        <p>Weather app using live API data.</p>
+    </div>
+
+    <div class="card project web">
+        <h3>Simple Blog</h3>
+        <p>Static blog website template.</p>
+    </div>
+</div>
+
+<div style="margin-top:40px;text-align:center;">
+<h3>Introduction Video</h3>
+<video src="C:\Users\Amr Nabil\Desktop\WhatsApp Video 2025-12-22 at 3.28.31 PM.mp4" controls width="300"></video>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card" style="max-width:400px;">
+<div class="contact-item">
+    <span>📞</span>
+    <p>01204259551</p>
+</div>
+<div class="contact-item">
+    <span>✉️</span>
+    <a href="mailto:202301216@pua.edu.eg">202301216@pua.edu.eg</a>
+</div>
+</div>
+</section>
+
+<footer>© 2025 Ahmed Nabawy — Online CV</footer>
+
+<script>
+/* Typing Effect */
+const text = "Hi, I'm Ahmed Nabawy — Front-End Developer";
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 60);
+    }
+}
+typing();
+
+/* Theme Toggle */
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* Project Filter */
+function filterProjects(type) {
+    document.querySelectorAll(".project").forEach(p => {
+        p.style.display = type === "all" || p.classList.contains(type) ? "block" : "none";
+    });
+}
+
+/* Slideshow */
+const slideImg = document.getElementById("slideImg");
+const slideText = document.getElementById("slideText");
+
+const slides = [
+    {
+        img: "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg",
+        text: "Crafting elegant web interfaces ✨"
+    },
+    {
+        img: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg",
+        text: "Responsive and clean web design 🚀"
+    },
+    {
+        img: "https://images.pexels.com/photos/1181676/pexels-photo-1181676.jpeg",
+        text: "Learning new technologies 💡"
+    }
+];
+
+let s = 0;
+setInterval(() => {
+    s = (s + 1) % slides.length;
+    slideImg.style.opacity = 0;
+    slideText.style.opacity = 0;
+    setTimeout(() => {
+        slideImg.src = slides[s].img;
+        slideText.textContent = slides[s].text;
+        slideImg.style.opacity = 1;
+        slideText.style.opacity = 1;
+    }, 300);
+}, 4000);
+
+/* Scroll Animation */
+const cards = document.querySelectorAll(".card");
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        if (card.getBoundingClientRect().top < window.innerHeight - 80) {
+            card.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
